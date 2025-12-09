@@ -43,6 +43,9 @@ Sistem manajemen dokumen berbasis web dengan fitur approval workflow dan electro
 
 ## 🚀 Demo
 
+<img width="1588" height="781" alt="image" src="https://github.com/user-attachments/assets/e162d249-38eb-42fe-a53a-7cfc86285438" />
+
+
 Buka file `index.html` di browser modern untuk mencoba aplikasi.
 
 ## 📋 Persyaratan
