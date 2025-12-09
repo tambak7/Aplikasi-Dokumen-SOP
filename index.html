@@ -1,0 +1,2730 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document Center v2.0 – Enterprise Approval & eSign</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-UuGkE98T2VFCfE1H4pS9wz0PwEoY9T2bU1YbZlXoQ5E2PEpS5W82cJxG1HlsFsgM2t+0kqUgRZlWivyh9Zaj2w=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --bg-alt: #ffffff;
+            --bg-soft: #e5e7eb;
+            --text: #111827;
+            --text-soft: #6b7280;
+            --primary: #2563eb;
+            --primary-soft: #dbeafe;
+            --border: #e5e7eb;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #22c55e;
+            --card-radius: 14px;
+            --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --sidebar-width: 260px;
+            --transition-fast: 0.2s ease;
+        }
+
+        body.dark {
+            --bg: #020617;
+            --bg-alt: #0f172a;
+            --bg-soft: #111827;
+            --text: #e5e7eb;
+            --text-soft: #9ca3af;
+            --border: #1f2937;
+            --primary-soft: rgba(37, 99, 235, 0.18);
+            --shadow-soft: 0 16px 35px rgba(0, 0, 0, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, rgba(37, 99, 235, 0.12), transparent 60%), var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            width: 100%;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #020617, #020617 40%, #0f172a 100%);
+            color: #e5e7eb;
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            inset-block: 0;
+            z-index: 20;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: radial-gradient(circle at top left, #38bdf8, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: #f9fafb;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.7);
+        }
+
+        .sidebar-title-main {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .sidebar-title-sub {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .sidebar-section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: #6b7280;
+            margin: 8px 4px 4px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav-item {
+            margin-bottom: 4px;
+        }
+
+        .sidebar-nav-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #e5e7eb;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px;
+            padding: 8px 9px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background var(--transition-fast), transform 0.1s, color var(--transition-fast);
+        }
+
+        .sidebar-nav-btn i {
+            width: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sidebar-nav-btn.active {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.92), rgba(129, 140, 248, 0.95));
+            color: #f9fafb;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.7);
+        }
+
+        .sidebar-nav-btn:hover:not(.active) {
+            background: rgba(15, 23, 42, 0.9);
+            transform: translateX(2px);
+        }
+
+        .sidebar-footer {
+            margin-top: 8px;
+            font-size: 10px;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sidebar-tag {
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            padding: 3px 8px;
+            font-size: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(16px);
+            background: linear-gradient(to right, rgba(243, 244, 246, 0.94), rgba(249, 250, 251, 0.9));
+            border-bottom: 1px solid var(--border);
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        body.dark .topbar {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.97), rgba(15, 23, 42, 0.9));
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topbar-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .topbar-sub {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .topbar-company {
+            font-size: 11px;
+            color: var(--text-soft);
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            max-width: 220px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: rgba(15, 23, 42, 0.02);
+        }
+
+        .topbar-search {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--bg-alt);
+            border-radius: 999px;
+            padding: 5px 10px;
+            border: 1px solid var(--border);
+            min-width: 250px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .topbar-search input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 12px;
+            width: 100%;
+            color: var(--text);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .user-badge {
+            display: flex;
+            flex-direction: column;
+            font-size: 10px;
+            color: var(--text-soft);
+            text-align: right;
+        }
+
+        .user-badge span:first-child {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .btn-icon {
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-alt);
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background var(--transition-fast), transform 0.1s, box-shadow var(--transition-fast), border-color var(--transition-fast);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+            font-size: 13px;
+        }
+
+        .btn-icon:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f9fafb;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.6);
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 16px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-header-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .content-header-subtitle {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .content-header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* BUTTONS */
+        .btn {
+            border-radius: 999px;
+            border: 1px solid transparent;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--bg-soft);
+            color: var(--text);
+            transition: background var(--transition-fast), transform 0.1s, box-shadow var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #f9fafb;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.55);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.7);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-danger {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(248, 113, 113, 0.08);
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        /* GRID & CARD */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent 65%), var(--bg-alt);
+            border-radius: var(--card-radius);
+            padding: 12px 13px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .card-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .card-value {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.02);
+            color: var(--text-soft);
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--primary);
+        }
+
+        .pill-soft {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-soft);
+        }
+
+        /* TABLE */
+        .table-wrapper {
+            border-radius: var(--card-radius);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            overflow: hidden;
+            background: var(--bg-alt);
+            box-shadow: var(--shadow-soft);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 12px;
+        }
+
+        thead {
+            background: rgba(15, 23, 42, 0.02);
+        }
+
+        body.dark thead {
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        th,
+        td {
+            padding: 8px 9px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            cursor: pointer;
+            transition: background var(--transition-fast), transform 0.05s;
+        }
+
+        tbody tr:hover {
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateY(-1px);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-footer {
+            padding: 6px 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-soft);
+            background: rgba(15, 23, 42, 0.02);
+        }
+
+        .pagination {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pagination-btn {
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--bg-alt);
+            font-size: 11px;
+            padding: 3px 7px;
+            cursor: pointer;
+            transition: background var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .pagination-btn[disabled] {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .pagination-btn:not([disabled]):hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+
+        /* FILTERS & FORM */
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .filter-field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 150px;
+            flex: 1;
+        }
+
+        label {
+            font-size: 11px;
+            color: var(--text-soft);
+        }
+
+        select,
+        input[type="text"],
+        input[type="date"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            padding: 7px 8px;
+            font-size: 12px;
+            background: var(--bg-alt);
+            color: var(--text);
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+        }
+
+        select:focus,
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .col-span-12 {
+            grid-column: span 12 / span 12;
+        }
+
+        .col-span-8 {
+            grid-column: span 8 / span 8;
+        }
+
+        .col-span-6 {
+            grid-column: span 6 / span 6;
+        }
+
+        .col-span-4 {
+            grid-column: span 4 / span 4;
+        }
+
+        .col-span-3 {
+            grid-column: span 3 / span 3;
+        }
+
+        @media(max-width:900px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+
+        @media(max-width:768px) {
+            .grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+
+            .topbar-search {
+                display: none;
+            }
+        }
+
+        /* STATUS PILLS */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: rgba(34, 197, 94, 0.12);
+            color: #16a34a;
+        }
+
+        .status-draft {
+            background: rgba(245, 158, 11, 0.12);
+            color: #d97706;
+        }
+
+        .status-obsolete {
+            background: rgba(148, 163, 184, 0.18);
+            color: #6b7280;
+        }
+
+        .status-pending {
+            background: rgba(59, 130, 246, 0.12);
+            color: #2563eb;
+        }
+
+        .status-rejected {
+            background: rgba(248, 113, 113, 0.12);
+            color: #b91c1c;
+        }
+
+        .muted {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: rgba(15, 23, 42, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-soft);
+        }
+
+        /* MODAL */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 30;
+        }
+
+        .modal {
+            background: var(--bg-alt);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            max-width: 760px;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 10px 13px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 10px 13px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+
+        .modal-footer {
+            padding: 8px 13px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .detail-item {
+            font-size: 12px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-soft);
+            margin-bottom: 2px;
+        }
+
+        .detail-value {
+            font-size: 13px;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 3px;
+        }
+
+        .tag-pill {
+            font-size: 11px;
+            padding: 3px 7px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.07);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+        }
+
+        /* APPROVAL STEPS */
+        .workflow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .step-pill {
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            padding: 4px 9px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .step-pill span.role {
+            font-weight: 500;
+        }
+
+        .step-pill.pending {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.6);
+            color: #2563eb;
+        }
+
+        .step-pill.completed {
+            background: rgba(34, 197, 94, 0.08);
+            border-color: rgba(34, 197, 94, 0.6);
+            color: #15803d;
+        }
+
+        .step-pill.rejected {
+            background: rgba(248, 113, 113, 0.1);
+            border-color: rgba(248, 113, 113, 0.7);
+            color: #b91c1c;
+        }
+
+        .step-pill.not-started {
+            opacity: 0.6;
+        }
+
+        /* ACTIVITY LOG LIST */
+        .activity-list {
+            max-height: 220px;
+            overflow-y: auto;
+            margin-top: 4px;
+        }
+
+        .activity-item {
+            font-size: 11px;
+            padding: 5px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .activity-meta {
+            font-size: 10px;
+            color: var(--text-soft);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">DC</div>
+                <div>
+                    <div class="sidebar-title-main">Document Center</div>
+                    <div class="sidebar-title-sub">SOP • Policy • Workflow</div>
+                </div>
+            </div>
+
+            <div class="sidebar-section-label">Main</div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn active" data-view="dashboard">
+                        <i class="fa-solid fa-gauge-high"></i> Dashboard
+                    </button>
+                </li>
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn" data-view="documents">
+                        <i class="fa-solid fa-folder-tree"></i> Dokumen
+                    </button>
+                </li>
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn" data-view="form">
+                        <i class="fa-solid fa-file-circle-plus"></i> Tambah Dokumen
+                    </button>
+                </li>
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn" data-view="approval-queue">
+                        <i class="fa-solid fa-list-check"></i> Approval Queue
+                    </button>
+                </li>
+            </ul>
+
+            <div class="sidebar-section-label">Admin & Governance</div>
+            <ul class="sidebar-nav">
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn" data-view="workflow">
+                        <i class="fa-solid fa-diagram-project"></i> Workflow Setup
+                    </button>
+                </li>
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn" data-view="users">
+                        <i class="fa-solid fa-user-gear"></i> Users & Role
+                    </button>
+                </li>
+                <li class="sidebar-nav-item">
+                    <button class="sidebar-nav-btn" data-view="settings">
+                        <i class="fa-solid fa-gear"></i> Pengaturan
+                    </button>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <span><i class="fa-regular fa-circle-check"></i> v2.0 Enterprise</span>
+                <span class="sidebar-tag"><i class="fa-solid fa-shield-halved"></i> Internal Only</span>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <div>
+                        <div class="topbar-title">Policy & SOP Hub – Enterprise</div>
+                        <div class="topbar-sub" id="topbar-date"></div>
+                    </div>
+                    <div class="topbar-company" id="company-badge">PT Contoh Perusahaan</div>
+                </div>
+
+                <div class="topbar-search">
+                    <i class="fa-solid fa-magnifying-glass" style="font-size:11px;color:var(--text-soft);"></i>
+                    <input type="text" id="global-search" placeholder="Cari judul / nomor / tag / departemen...">
+                </div>
+
+                <div class="topbar-right">
+                    <div class="user-badge">
+                        <span id="current-user-name-label">Guest</span>
+                        <span id="current-user-role-label">No Role</span>
+                    </div>
+                    <div class="avatar" id="current-user-avatar">G</div>
+                    <button class="btn-icon" id="theme-toggle" title="Toggle tema">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="btn-icon" id="export-btn" title="Export data JSON">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </button>
+                    <label class="btn-icon" title="Import data JSON">
+                        <i class="fa-solid fa-file-import"></i>
+                        <input type="file" id="import-input" accept="application/json" style="display:none;">
+                    </label>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <section class="content">
+                <div class="content-header">
+                    <div>
+                        <div class="content-header-title" id="view-title">Dashboard Dokumen</div>
+                        <div class="content-header-subtitle" id="view-subtitle">
+                            Ringkasan dokumen, approval, dan aktivitas user.
+                        </div>
+                    </div>
+                    <div class="content-header-actions">
+                        <button class="btn btn-outline btn-sm" id="btn-go-documents">
+                            <i class="fa-solid fa-folder-open"></i> Lihat Dokumen
+                        </button>
+                        <button class="btn btn-primary btn-sm" id="btn-go-form">
+                            <i class="fa-solid fa-plus"></i> Dokumen Baru
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DASHBOARD VIEW -->
+                <div id="view-dashboard">
+                    <div class="grid" style="margin-bottom:10px;">
+                        <div class="card" style="grid-column:span 3/span 3;">
+                            <div class="card-header">
+                                <span class="card-title">Total Dokumen</span>
+                                <span class="badge"><span class="badge-dot"></span> Aktif & draft</span>
+                            </div>
+                            <div class="card-value" id="stat-total">0</div>
+                            <div class="muted">Semua kategori: SOP, Kebijakan, Prosedur, Memo, Peraturan.</div>
+                        </div>
+                        <div class="card" style="grid-column:span 3/span 3;">
+                            <div class="card-header">
+                                <span class="card-title">Dalam Approval</span>
+                                <span class="badge"><i class="fa-solid fa-list-check"></i> Pending</span>
+                            </div>
+                            <div class="card-value" id="stat-approval-pending">0</div>
+                            <div class="muted">Dokumen menunggu persetujuan atau masih berjalan workflow-nya.</div>
+                        </div>
+                        <div class="card" style="grid-column:span 3/span 3;">
+                            <div class="card-header">
+                                <span class="card-title">Disetujui 30 Hari</span>
+                                <span class="badge"><i class="fa-solid fa-circle-check"></i> Approved</span>
+                            </div>
+                            <div class="card-value" id="stat-approved-30">0</div>
+                            <div class="muted">Dokumen yang selesai disetujui dalam 30 hari terakhir.</div>
+                        </div>
+                        <div class="card" style="grid-column:span 3/span 3;">
+                            <div class="card-header">
+                                <span class="card-title">Role Aktif</span>
+                                <span class="badge"><i class="fa-solid fa-user-shield"></i> Current</span>
+                            </div>
+                            <div class="card-value" id="stat-current-role">-</div>
+                            <div class="muted">User & role saat ini menentukan apa saja yang bisa di-approve.</div>
+                        </div>
+                    </div>
+
+                    <div class="grid">
+                        <div class="card" style="grid-column:span 7/span 7;">
+                            <div class="card-header">
+                                <span class="card-title">Dokumen Terbaru</span>
+                                <span class="badge"><i class="fa-solid fa-clock-rotate-left"></i> 5 update
+                                    terakhir</span>
+                            </div>
+                            <div class="table-wrapper" style="box-shadow:none;">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Judul</th>
+                                            <th>Kategori</th>
+                                            <th>Nomor</th>
+                                            <th>Status</th>
+                                            <th>Approval</th>
+                                            <th>Update</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recent-docs-body">
+                                        <tr>
+                                            <td colspan="6" class="muted" style="padding:8px;">Belum ada data.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card" style="grid-column:span 5/span 5;">
+                            <div class="card-header">
+                                <span class="card-title">Activity Log (Singkat)</span>
+                                <span class="badge"><i class="fa-solid fa-timeline"></i> 10 aktivitas terakhir</span>
+                            </div>
+                            <div class="activity-list" id="activity-short"></div>
+                            <div class="muted" style="margin-top:4px;">Log lengkap tersedia di menu <span
+                                    class="highlight">Users & Role</span> (Admin).</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOCUMENTS VIEW -->
+                <div id="view-documents" class="hidden">
+                    <div class="card" style="margin-bottom:8px;">
+                        <div class="card-header">
+                            <span class="card-title">Filter & Pencarian</span>
+                            <span class="chip"><i class="fa-solid fa-filter"></i> Sinkron dengan pencarian global</span>
+                        </div>
+                        <div class="filters">
+                            <div class="filter-field">
+                                <label for="filter-category">Kategori</label>
+                                <select id="filter-category">
+                                    <option value="">Semua</option>
+                                    <option value="SOP">SOP</option>
+                                    <option value="Prosedur">Prosedur</option>
+                                    <option value="Kebijakan">Kebijakan</option>
+                                    <option value="Internal Memo">Internal Memo</option>
+                                    <option value="Peraturan Perusahaan">Peraturan Perusahaan</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label for="filter-dept">Departemen</label>
+                                <select id="filter-dept">
+                                    <option value="">Semua</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label for="filter-status">Status Dokumen</label>
+                                <select id="filter-status">
+                                    <option value="">Semua</option>
+                                    <option value="Draft">Draft</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Obsolete">Obsolete</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label for="filter-approval">Status Approval</label>
+                                <select id="filter-approval">
+                                    <option value="">Semua</option>
+                                    <option value="Not Started">Not Started</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="In Review">In Review</option>
+                                    <option value="Approved">Approved</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+                            </div>
+                            <div class="filter-field">
+                                <label>Rentang Tanggal Terbit</label>
+                                <div style="display:flex;gap:5px;">
+                                    <input type="date" id="filter-date-from">
+                                    <input type="date" id="filter-date-to">
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:flex-end;">
+                                <button class="btn btn-outline btn-sm" id="btn-reset-filters">
+                                    <i class="fa-solid fa-rotate-left"></i> Reset Filter
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Judul</th>
+                                    <th>Nomor</th>
+                                    <th>Kategori</th>
+                                    <th>Departemen</th>
+                                    <th>Doc Status</th>
+                                    <th>Approval</th>
+                                    <th>Versi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="docs-table-body">
+                                <tr>
+                                    <td colspan="7" class="muted" style="padding:8px;">Belum ada dokumen.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="table-footer">
+                            <div id="docs-table-info">0 dokumen.</div>
+                            <div class="pagination">
+                                <button class="pagination-btn" id="page-prev">&laquo;</button>
+                                <span class="pill-soft" id="page-indicator">1 / 1</span>
+                                <button class="pagination-btn" id="page-next">&raquo;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORM VIEW -->
+                <div id="view-form" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <span class="card-title">Form Dokumen</span>
+                                <div class="content-header-subtitle">
+                                    Tambah / edit dokumen. Untuk approval, ubah status ke Active lalu kirim ke workflow.
+                                </div>
+                            </div>
+                            <span class="chip" id="form-mode-indicator">
+                                <i class="fa-solid fa-circle-plus"></i> Mode Tambah
+                            </span>
+                        </div>
+                        <form id="doc-form">
+                            <input type="hidden" id="doc-id">
+                            <div class="form-grid">
+                                <div class="col-span-6">
+                                    <div class="filter-field">
+                                        <label for="doc-title">Judul Dokumen</label>
+                                        <input type="text" id="doc-title" required
+                                            placeholder="Contoh: SOP Pengelolaan Password User">
+                                    </div>
+                                </div>
+                                <div class="col-span-3">
+                                    <div class="filter-field">
+                                        <label for="doc-number">Nomor Dokumen</label>
+                                        <input type="text" id="doc-number" required placeholder="SOP-IT-001">
+                                    </div>
+                                </div>
+                                <div class="col-span-3">
+                                    <div class="filter-field">
+                                        <label for="doc-category">Kategori</label>
+                                        <select id="doc-category" required>
+                                            <option value="">Pilih</option>
+                                            <option value="SOP">SOP</option>
+                                            <option value="Prosedur">Prosedur</option>
+                                            <option value="Kebijakan">Kebijakan</option>
+                                            <option value="Internal Memo">Internal Memo</option>
+                                            <option value="Peraturan Perusahaan">Peraturan Perusahaan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-dept">Departemen / Unit</label>
+                                        <input type="text" id="doc-dept" required
+                                            placeholder="IT Security, HR, Finance, dll">
+                                    </div>
+                                </div>
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-issue-date">Tanggal Terbit</label>
+                                        <input type="date" id="doc-issue-date" required>
+                                    </div>
+                                </div>
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-effective-date">Tanggal Berlaku</label>
+                                        <input type="date" id="doc-effective-date">
+                                    </div>
+                                </div>
+
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-status">Status Dokumen</label>
+                                        <select id="doc-status" required>
+                                            <option value="Draft">Draft</option>
+                                            <option value="Active">Active</option>
+                                            <option value="Obsolete">Obsolete</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-version">Versi</label>
+                                        <input type="text" id="doc-version" placeholder="v1.0" value="v1.0">
+                                    </div>
+                                </div>
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-file-link">Link / Path File</label>
+                                        <input type="url" id="doc-file-link"
+                                            placeholder="https://... atau \\server\share\file.pdf">
+                                    </div>
+                                </div>
+
+                                <div class="col-span-8">
+                                    <div class="filter-field">
+                                        <label for="doc-summary">Ringkasan Dokumen</label>
+                                        <textarea id="doc-summary"
+                                            placeholder="Deskripsi singkat isi dan tujuan dokumen."></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-span-4">
+                                    <div class="filter-field">
+                                        <label for="doc-tags">Tag / Keyword</label>
+                                        <input type="text" id="doc-tags" placeholder="HR, Cuti, Absensi">
+                                    </div>
+                                </div>
+
+                                <div class="col-span-12"
+                                    style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+                                    <div class="muted">
+                                        Status Approval: <span class="highlight" id="doc-approval-status-label">Not
+                                            Started</span>
+                                    </div>
+                                    <div style="display:flex;gap:6px;">
+                                        <button type="button" class="btn btn-outline btn-sm" id="form-reset-btn">
+                                            <i class="fa-solid fa-rotate"></i> Reset Form
+                                        </button>
+                                        <button type="button" class="btn btn-outline btn-sm" id="form-submit-approval">
+                                            <i class="fa-solid fa-paper-plane"></i> Submit for Approval
+                                        </button>
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="fa-solid fa-floppy-disk"></i> Simpan Dokumen
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- APPROVAL QUEUE VIEW -->
+                <div id="view-approval-queue" class="hidden">
+                    <div class="card" style="margin-bottom:8px;">
+                        <div class="card-header">
+                            <span class="card-title">Approval Queue</span>
+                            <span class="chip"><i class="fa-solid fa-user-check"></i> Berdasarkan role user aktif</span>
+                        </div>
+                        <div class="muted">
+                            Dokumen yang memiliki step approval dengan role <span class="highlight"
+                                id="queue-role-label">-</span> dan status Pending / In Review.
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Judul</th>
+                                    <th>Kategori</th>
+                                    <th>Step Anda</th>
+                                    <th>Status Step</th>
+                                    <th>Status Approval</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queue-table-body">
+                                <tr>
+                                    <td colspan="6" class="muted" style="padding:8px;">Belum ada dokumen yang menunggu
+                                        approval Anda.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- WORKFLOW SETUP VIEW -->
+                <div id="view-workflow" class="hidden">
+                    <div class="grid">
+                        <div class="card" style="grid-column:span 7/span 7;">
+                            <div class="card-header">
+                                <span class="card-title">Approval Workflow per Kategori</span>
+                                <span class="badge"><i class="fa-solid fa-diagram-project"></i> Admin / CISO only</span>
+                            </div>
+                            <div class="muted">
+                                Tentukan urutan role approval untuk tiap kategori dokumen. Dipakai saat dokumen
+                                di-submit for approval.
+                            </div>
+                            <div class="form-grid" style="margin-top:8px;">
+                                <div class="col-span-12">
+                                    <div class="filter-field">
+                                        <label for="workflow-category">Kategori</label>
+                                        <select id="workflow-category">
+                                            <option value="SOP">SOP</option>
+                                            <option value="Prosedur">Prosedur</option>
+                                            <option value="Kebijakan">Kebijakan</option>
+                                            <option value="Internal Memo">Internal Memo</option>
+                                            <option value="Peraturan Perusahaan">Peraturan Perusahaan</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-span-12">
+                                    <div class="filter-field">
+                                        <label for="workflow-roles">Urutan Role Approval (pisahkan dengan koma)</label>
+                                        <input type="text" id="workflow-roles"
+                                            placeholder="Supervisor, Manager, QA, Director">
+                                    </div>
+                                </div>
+                                <div class="col-span-12" style="display:flex;justify-content:flex-end;gap:6px;">
+                                    <button type="button" class="btn btn-outline btn-sm" id="btn-workflow-reset">
+                                        <i class="fa-solid fa-rotate-left"></i> Reset ke Default
+                                    </button>
+                                    <button type="button" class="btn btn-primary btn-sm" id="btn-workflow-save">
+                                        <i class="fa-solid fa-floppy-disk"></i> Simpan Workflow
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" style="grid-column:span 5/span 5;">
+                            <div class="card-header">
+                                <span class="card-title">Preview Workflow Aktif</span>
+                                <span class="badge"><i class="fa-solid fa-eye"></i> Semua kategori</span>
+                            </div>
+                            <div id="workflow-preview" class="muted"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- USERS & ROLE VIEW -->
+                <div id="view-users" class="hidden">
+                    <div class="grid">
+                        <div class="card" style="grid-column:span 6/span 6;">
+                            <div class="card-header">
+                                <span class="card-title">User & Role (Simulasi Login)</span>
+                                <span class="badge"><i class="fa-solid fa-user-shield"></i> Local only</span>
+                            </div>
+                            <form id="user-settings-form">
+                                <div class="form-grid">
+                                    <div class="col-span-12">
+                                        <div class="filter-field">
+                                            <label for="user-name">Nama User Aktif</label>
+                                            <input type="text" id="user-name"
+                                                placeholder="Nama Anda (misal: Budi IT Sec)">
+                                        </div>
+                                    </div>
+                                    <div class="col-span-12">
+                                        <div class="filter-field">
+                                            <label for="user-role">Role User Aktif</label>
+                                            <select id="user-role">
+                                                <option value="Guest">Guest (Read only)</option>
+                                                <option value="Admin">Admin</option>
+                                                <option value="HR">HR</option>
+                                                <option value="IT">IT</option>
+                                                <option value="IT Security">IT Security</option>
+                                                <option value="Legal">Legal</option>
+                                                <option value="QA">QA</option>
+                                                <option value="Manager">Manager</option>
+                                                <option value="Director">Director</option>
+                                                <option value="CISO">CISO</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-span-12"
+                                        style="display:flex;justify-content:flex-end;gap:6px;margin-top:6px;">
+                                        <button type="button" class="btn btn-outline btn-sm" id="user-reset-btn">
+                                            <i class="fa-solid fa-rotate-left"></i> Reset
+                                        </button>
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="fa-solid fa-right-to-bracket"></i> Set as Current User
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="muted" style="margin-top:6px;">
+                                Role akan menentukan akses ke menu admin dan dokumen yang muncul di Approval Queue.
+                            </div>
+                        </div>
+
+                        <div class="card" style="grid-column:span 6/span 6;">
+                            <div class="card-header">
+                                <span class="card-title">Activity Log</span>
+                                <span class="badge"><i class="fa-solid fa-clock-rotate-left"></i> Semua aksi
+                                    penting</span>
+                            </div>
+                            <div class="activity-list" id="activity-full"></div>
+                            <div style="display:flex;justify-content:flex-end;margin-top:6px;gap:6px;">
+                                <button class="btn btn-outline btn-sm" id="activity-export-btn">
+                                    <i class="fa-solid fa-file-arrow-up"></i> Export Log
+                                </button>
+                                <button class="btn btn-danger btn-sm" id="activity-clear-btn">
+                                    <i class="fa-solid fa-trash-can"></i> Bersihkan Log
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS VIEW -->
+                <div id="view-settings" class="hidden">
+                    <div class="grid">
+                        <div class="card" style="grid-column:span 7/span 7;">
+                            <div class="card-header">
+                                <span class="card-title">Pengaturan Umum</span>
+                                <span class="badge"><i class="fa-solid fa-building"></i> Identitas</span>
+                            </div>
+                            <form id="settings-form">
+                                <div class="form-grid">
+                                    <div class="col-span-12">
+                                        <div class="filter-field">
+                                            <label for="setting-company-name">Nama Perusahaan</label>
+                                            <input type="text" id="setting-company-name"
+                                                placeholder="Nama yang tampil di header">
+                                        </div>
+                                    </div>
+                                    <div class="col-span-12">
+                                        <div class="filter-field">
+                                            <label for="setting-logo-url">Logo (URL) – opsional</label>
+                                            <input type="url" id="setting-logo-url" placeholder="https://...">
+                                        </div>
+                                    </div>
+                                    <div class="col-span-12"
+                                        style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+                                        <span class="muted">Tema aktif: <span class="highlight"
+                                                id="theme-label">Light</span></span>
+                                        <button type="button" class="btn btn-outline btn-sm" id="settings-theme-toggle">
+                                            <i class="fa-solid fa-circle-half-stroke"></i> Toggle Tema
+                                        </button>
+                                    </div>
+                                    <div class="col-span-12"
+                                        style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+                                        <button type="button" class="btn btn-outline btn-sm" id="settings-reset-ui">
+                                            <i class="fa-solid fa-rotate-left"></i> Reset Tampilan
+                                        </button>
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card" style="grid-column:span 5/span 5;">
+                            <div class="card-header">
+                                <span class="card-title">Data & Maintenance</span>
+                                <span class="badge"><i class="fa-solid fa-database"></i> localStorage</span>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Mode Penyimpanan</div>
+                                <div class="detail-value">Seluruh data dokumen, workflow, user, dan log disimpan di
+                                    <span class="highlight">localStorage</span> browser ini.</div>
+                            </div>
+                            <div class="detail-item" style="margin-top:8px;">
+                                <div class="detail-label">Aksi</div>
+                                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+                                    <button class="btn btn-outline btn-sm" id="settings-export-btn">
+                                        <i class="fa-solid fa-file-arrow-up"></i> Export Data
+                                    </button>
+                                    <label class="btn btn-outline btn-sm">
+                                        <i class="fa-solid fa-file-arrow-down"></i> Import Data (Replace)
+                                        <input type="file" id="settings-import-input" accept="application/json"
+                                            style="display:none;">
+                                    </label>
+                                    <button class="btn btn-danger btn-sm" id="settings-reset-data">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Reset Semua Data
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="detail-item" style="margin-top:8px;">
+                                <div class="muted">
+                                    • Export akan mengunduh semua dokumen, workflow, user, dan log dalam satu file
+                                    JSON.<br>
+                                    • Import (Replace) akan mengganti seluruh data lokal dengan file JSON tersebut.<br>
+                                    • Reset Data menghapus semua data & mengisi kembali contoh (dummy).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div id="detail-modal-backdrop" class="modal-backdrop hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title" id="detail-title">Detail Dokumen</div>
+                    <div class="muted" id="detail-subtitle"></div>
+                </div>
+                <button class="btn-icon" id="detail-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Kategori</div>
+                        <div class="detail-value" id="detail-category"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Nomor Dokumen</div>
+                        <div class="detail-value" id="detail-number"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Departemen</div>
+                        <div class="detail-value" id="detail-dept"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status Dokumen & Versi</div>
+                        <div class="detail-value">
+                            <span id="detail-status-pill" class="status-pill status-active">Active</span>
+                            <span class="pill-soft" id="detail-version"></span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Tanggal Terbit</div>
+                        <div class="detail-value" id="detail-issue-date"></div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Tanggal Berlaku</div>
+                        <div class="detail-value" id="detail-effective-date"></div>
+                    </div>
+                    <div class="detail-item" style="grid-column:1/-1;">
+                        <div class="detail-label">Ringkasan</div>
+                        <div class="detail-value" id="detail-summary"></div>
+                    </div>
+                    <div class="detail-item" style="grid-column:1/-1;">
+                        <div class="detail-label">Tag / Keyword</div>
+                        <div class="tag-list" id="detail-tags"></div>
+                    </div>
+                    <div class="detail-item" style="grid-column:1/-1;">
+                        <div class="detail-label">Link / Path File</div>
+                        <div class="detail-value" id="detail-file-link"></div>
+                    </div>
+                </div>
+
+                <hr style="border:none;border-top:1px dashed var(--border);margin:8px 0;">
+
+                <div class="detail-item">
+                    <div class="detail-label">Status Approval</div>
+                    <div class="detail-value" id="detail-approval-status"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Workflow Steps</div>
+                    <div class="workflow-steps" id="detail-workflow-steps"></div>
+                </div>
+                <div class="detail-item" style="margin-top:6px;">
+                    <div class="detail-label">eSign</div>
+                    <div class="detail-value" id="detail-esign"></div>
+                </div>
+                <div class="muted" style="margin-top:6px;" id="detail-meta"></div>
+            </div>
+            <div class="modal-footer">
+                <div class="muted" id="detail-id-label"></div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-outline btn-sm" id="detail-toggle-status-btn">
+                        <i class="fa-solid fa-toggle-on"></i> Toggle Active/Obsolete
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="detail-edit-btn">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="detail-open-link-btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Dokumen
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="detail-approve-btn">
+                        <i class="fa-solid fa-thumbs-up"></i> Approve
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="detail-reject-btn">
+                        <i class="fa-solid fa-thumbs-down"></i> Reject
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="detail-esign-btn">
+                        <i class="fa-solid fa-signature"></i> Sign (eSign)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- eSIGN MODAL -->
+    <div id="esign-modal-backdrop" class="modal-backdrop hidden">
+        <div class="modal" style="max-width:420px;">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">eSign Dokumen</div>
+                    <div class="muted" id="esign-doc-title"></div>
+                </div>
+                <button class="btn-icon" id="esign-close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="esign-form">
+                    <div class="filter-field">
+                        <label>Nama Penandatangan</label>
+                        <input type="text" id="esign-name" disabled>
+                    </div>
+                    <div class="filter-field">
+                        <label>Role</label>
+                        <input type="text" id="esign-role" disabled>
+                    </div>
+                    <div class="filter-field">
+                        <label>PIN / OTP (simulasi)</label>
+                        <input type="text" id="esign-pin" placeholder="Masukkan PIN / OTP (bebas)">
+                    </div>
+                    <div class="muted" style="margin-top:6px;">
+                        eSign ini simulasi lokal (bukan digital signature resmi). Untuk integrasi resmi bisa
+                        disambungkan ke provider tersertifikasi.
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="justify-content:flex-end;">
+                <button class="btn btn-outline btn-sm" id="esign-cancel-btn">Batal</button>
+                <button class="btn btn-primary btn-sm" id="esign-submit-btn">
+                    <i class="fa-solid fa-signature"></i> Tandatangani
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const STORAGE_KEY_DOCS = 'dc_v2_documents';
+            const STORAGE_KEY_SETTINGS = 'dc_v2_settings';
+            const STORAGE_KEY_WORKFLOWS = 'dc_v2_workflows';
+            const STORAGE_KEY_USER = 'dc_v2_user';
+            const STORAGE_KEY_LOG = 'dc_v2_activity_log';
+
+            let documents = [];
+            let settings = { companyName: 'PT Contoh Perusahaan', logoUrl: '', theme: 'light' };
+            let workflows = {};
+            let currentUser = { name: 'Guest', role: 'Guest' };
+            let activityLog = [];
+            let currentView = 'dashboard';
+            let currentPage = 1;
+            const PAGE_SIZE = 10;
+            let currentDetailId = null;
+            let esignDocId = null;
+
+            // UTIL
+            function generateId() {
+                return 'DOC-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36);
+            }
+            function nowIsoDate() {
+                return new Date().toISOString().slice(0, 10);
+            }
+            function formatDate(str) {
+                if (!str) return '-';
+                const d = new Date(str);
+                if (isNaN(d)) return str;
+                return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            }
+            function logActivity(action, doc) {
+                const entry = {
+                    ts: new Date().toISOString(),
+                    user: currentUser.name || 'Guest',
+                    role: currentUser.role || 'Guest',
+                    action,
+                    docId: doc ? doc.id : null,
+                    docTitle: doc ? doc.title : null
+                };
+                activityLog.unshift(entry);
+                if (activityLog.length > 500) activityLog.pop();
+                localStorage.setItem(STORAGE_KEY_LOG, JSON.stringify(activityLog));
+                renderActivityShort();
+                renderActivityFull();
+            }
+
+            // LOAD / SAVE
+            function loadAll() {
+                try {
+                    const rawDocs = localStorage.getItem(STORAGE_KEY_DOCS);
+                    documents = rawDocs ? JSON.parse(rawDocs) : [];
+                } catch (e) { documents = []; }
+                if (!documents.length) { seedDummyDocuments(); saveDocs(); }
+
+                try {
+                    const rawSet = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                    if (rawSet) settings = Object.assign(settings, JSON.parse(rawSet));
+                } catch (e) { }
+
+                try {
+                    const rawWf = localStorage.getItem(STORAGE_KEY_WORKFLOWS);
+                    workflows = rawWf ? JSON.parse(rawWf) : {};
+                } catch (e) { workflows = {}; }
+
+                try {
+                    const rawUser = localStorage.getItem(STORAGE_KEY_USER);
+                    if (rawUser) currentUser = JSON.parse(rawUser);
+                } catch (e) { }
+
+                try {
+                    const rawLog = localStorage.getItem(STORAGE_KEY_LOG);
+                    activityLog = rawLog ? JSON.parse(rawLog) : [];
+                } catch (e) { activityLog = []; }
+
+                if (!Object.keys(workflows).length) { seedDefaultWorkflows(); saveWorkflows(); }
+            }
+            function saveDocs() { localStorage.setItem(STORAGE_KEY_DOCS, JSON.stringify(documents)); }
+            function saveSettings() { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings)); }
+            function saveWorkflows() { localStorage.setItem(STORAGE_KEY_WORKFLOWS, JSON.stringify(workflows)); }
+            function saveUser() { localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(currentUser)); }
+
+            function seedDummyDocuments() {
+                const now = new Date();
+                const daysAgo = n => {
+                    const d = new Date(now);
+                    d.setDate(d.getDate() - n);
+                    return d.toISOString().slice(0, 10);
+                };
+                documents = [
+                    {
+                        id: generateId(),
+                        title: 'Kebijakan Keamanan Informasi',
+                        number: 'POL-ITSEC-001',
+                        category: 'Kebijakan',
+                        department: 'IT Security',
+                        issueDate: daysAgo(120),
+                        effectiveDate: daysAgo(115),
+                        status: 'Active',
+                        version: 'v1.2',
+                        summary: 'Kebijakan pengelolaan keamanan informasi perusahaan, termasuk kontrol akses, klasifikasi data, dan tanggung jawab user.',
+                        tags: ['Keamanan', 'IT', 'ISO27001'],
+                        fileLink: '',
+                        createdAt: daysAgo(120),
+                        updatedAt: daysAgo(30),
+                        approvalStatus: 'Approved',
+                        approvalFlow: [
+                            { role: 'IT Security', status: 'Approved', timestamp: daysAgo(50), actor: 'Tim IT Sec' },
+                            { role: 'Legal', status: 'Approved', timestamp: daysAgo(40), actor: 'Legal Head' },
+                            { role: 'Director', status: 'Approved', timestamp: daysAgo(30), actor: 'Direktur Utama' }
+                        ],
+                        esign: [
+                            { role: 'Director', name: 'Direktur Utama', signatureId: 'SIG-ABC123', signedAt: daysAgo(30) }
+                        ]
+                    },
+                    {
+                        id: generateId(),
+                        title: 'SOP Pengelolaan Password User',
+                        number: 'SOP-IT-002',
+                        category: 'SOP',
+                        department: 'IT Service Desk',
+                        issueDate: daysAgo(40),
+                        effectiveDate: daysAgo(35),
+                        status: 'Active',
+                        version: 'v1.0',
+                        summary: 'Tata cara permintaan reset password, perubahan berkala, dan standar kompleksitas password.',
+                        tags: ['Password', 'User Account'],
+                        fileLink: '',
+                        createdAt: daysAgo(40),
+                        updatedAt: daysAgo(10),
+                        approvalStatus: 'Pending',
+                        approvalFlow: [
+                            { role: 'Supervisor', status: 'Approved', timestamp: daysAgo(15), actor: 'Supervisor IT' },
+                            { role: 'Manager', status: 'Pending', timestamp: null, actor: null },
+                            { role: 'Director', status: 'Not Started', timestamp: null, actor: null }
+                        ],
+                        esign: []
+                    },
+                    {
+                        id: generateId(),
+                        title: 'Prosedur Izin Cuti Tahunan',
+                        number: 'PRO-HR-010',
+                        category: 'Prosedur',
+                        department: 'HR',
+                        issueDate: daysAgo(20),
+                        effectiveDate: daysAgo(15),
+                        status: 'Active',
+                        version: 'v2.0',
+                        summary: 'Prosedur pengajuan cuti, persetujuan atasan, dan pencatatan di sistem HR.',
+                        tags: ['HR', 'Cuti', 'Absensi'],
+                        fileLink: '',
+                        createdAt: daysAgo(20),
+                        updatedAt: daysAgo(5),
+                        approvalStatus: 'Approved',
+                        approvalFlow: [
+                            { role: 'HR', status: 'Approved', timestamp: daysAgo(10), actor: 'HR Lead' },
+                            { role: 'Manager', status: 'Approved', timestamp: daysAgo(8), actor: 'Manager HR' }
+                        ],
+                        esign: []
+                    }
+                ];
+            }
+            function seedDefaultWorkflows() {
+                workflows = {
+                    'SOP': ['Supervisor', 'Manager', 'QA', 'Director'],
+                    'Prosedur': ['Supervisor', 'Manager', 'Director'],
+                    'Kebijakan': ['IT Security', 'Legal', 'CISO', 'Director'],
+                    'Internal Memo': ['HR', 'Manager', 'Director'],
+                    'Peraturan Perusahaan': ['Legal', 'CISO', 'Director']
+                };
+            }
+
+            // THEME & SETTINGS UI
+            function applyTheme() {
+                if (settings.theme === 'dark') { document.body.classList.add('dark'); }
+                else { document.body.classList.remove('dark'); }
+                const icon = document.querySelector('#theme-toggle i');
+                if (icon) icon.className = settings.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                document.getElementById('theme-label').textContent = settings.theme === 'dark' ? 'Dark' : 'Light';
+            }
+            function toggleTheme() {
+                settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+                saveSettings();
+                applyTheme();
+            }
+            function populateSettingsForm() {
+                document.getElementById('setting-company-name').value = settings.companyName || '';
+                document.getElementById('setting-logo-url').value = settings.logoUrl || '';
+                document.getElementById('company-badge').textContent = settings.companyName || 'Perusahaan';
+            }
+
+            // USER / ROLE UI
+            function updateUserUI() {
+                document.getElementById('current-user-name-label').textContent = currentUser.name || 'Guest';
+                document.getElementById('current-user-role-label').textContent = currentUser.role || 'Guest';
+                const initials = (currentUser.name || 'Guest').split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
+                document.getElementById('current-user-avatar').textContent = initials || 'G';
+                document.getElementById('stat-current-role').textContent = currentUser.role || '-';
+                document.getElementById('queue-role-label').textContent = currentUser.role || '-';
+
+                // Access control: non Admin/CISO/GUEST can still see, tapi admin-only features hanya info.
+                const adminViews = ['workflow', 'users', 'settings'];
+                const isAdminLike = ['Admin', 'CISO'].includes(currentUser.role);
+                adminViews.forEach(v => {
+                    const btn = document.querySelector(`.sidebar-nav-btn[data-view="${v}"]`);
+                    if (btn) {
+                        btn.style.opacity = isAdminLike ? '1' : '0.65';
+                    }
+                });
+
+                // Populate User form
+                document.getElementById('user-name').value = currentUser.name || '';
+                document.getElementById('user-role').value = currentUser.role || 'Guest';
+            }
+
+            // VIEW SWITCH
+            function setView(view) {
+                currentView = view;
+                ['dashboard', 'documents', 'form', 'approval-queue', 'workflow', 'users', 'settings'].forEach(v => {
+                    const el = document.getElementById(`view-${v}`);
+                    if (el) el.classList.toggle('hidden', v !== view);
+                });
+                document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-view') === view);
+                });
+
+                const title = document.getElementById('view-title');
+                const sub = document.getElementById('view-subtitle');
+                if (view === 'dashboard') {
+                    title.textContent = 'Dashboard Dokumen';
+                    sub.textContent = 'Ringkasan dokumen, status approval, dan aktivitas user.';
+                    renderDashboard();
+                } else if (view === 'documents') {
+                    title.textContent = 'Daftar Dokumen';
+                    sub.textContent = 'Cari, filter, dan buka detail dokumen internal.';
+                    currentPage = 1; renderDocsTable();
+                } else if (view === 'form') {
+                    title.textContent = 'Form Dokumen';
+                    sub.textContent = 'Tambah atau perbarui dokumen, lalu submit untuk approval.';
+                } else if (view === 'approval-queue') {
+                    title.textContent = 'Approval Queue';
+                    sub.textContent = 'Dokumen yang menunggu persetujuan berdasarkan role user aktif.';
+                    renderApprovalQueue();
+                } else if (view === 'workflow') {
+                    title.textContent = 'Workflow Setup';
+                    sub.textContent = 'Atur urutan role approval per kategori dokumen.';
+                    renderWorkflowPreview();
+                    loadWorkflowToForm();
+                } else if (view === 'users') {
+                    title.textContent = 'Users & Role';
+                    sub.textContent = 'Simulasi login, role, dan activity log.';
+                    renderActivityFull();
+                } else if (view === 'settings') {
+                    title.textContent = 'Pengaturan & Maintenance';
+                    sub.textContent = 'Identitas perusahaan, tema, dan manajemen data.';
+                }
+            }
+
+            // DASHBOARD
+            function renderDashboard() {
+                const now = new Date();
+                const last30 = new Date(); last30.setDate(now.getDate() - 30);
+
+                const total = documents.length;
+                const pendingApproval = documents.filter(d => ['Pending', 'In Review'].includes(d.approvalStatus)).length;
+                const approved30 = documents.filter(d => {
+                    const upd = new Date(d.updatedAt || d.createdAt);
+                    return d.approvalStatus === 'Approved' && upd >= last30;
+                }).length;
+
+                document.getElementById('stat-total').textContent = total;
+                document.getElementById('stat-approval-pending').textContent = pendingApproval;
+                document.getElementById('stat-approved-30').textContent = approved30;
+
+                // Recent docs
+                const sorted = [...documents].sort((a, b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt));
+                const recent = sorted.slice(0, 5);
+                const tbody = document.getElementById('recent-docs-body');
+                tbody.innerHTML = '';
+                if (!recent.length) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td colspan="6" class="muted" style="padding:8px;">Belum ada data.</td>';
+                    tbody.appendChild(tr);
+                } else {
+                    recent.forEach(doc => {
+                        const tr = document.createElement('tr');
+                        const appLabel = doc.approvalStatus || 'Not Started';
+                        let appClass = 'pill-soft';
+                        if (appLabel === 'Pending' || appLabel === 'In Review') appClass += ' status-pending';
+                        else if (appLabel === 'Approved') appClass += ' status-active';
+                        else if (appLabel === 'Rejected') appClass += ' status-rejected';
+                        tr.innerHTML = `
+          <td>${doc.title}</td>
+          <td>${doc.category}</td>
+          <td>${doc.number}</td>
+          <td>${doc.status}</td>
+          <td><span class="${appClass}">${appLabel}</span></td>
+          <td>${formatDate(doc.updatedAt || doc.createdAt)}</td>`;
+                        tr.addEventListener('click', () => openDetail(doc.id));
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                renderActivityShort();
+                renderDeptFilterOptions();
+            }
+
+            function renderDeptFilterOptions() {
+                const select = document.getElementById('filter-dept');
+                const value = select.value;
+                const depts = Array.from(new Set(documents.map(d => d.department).filter(Boolean))).sort();
+                select.innerHTML = '<option value="">Semua</option>';
+                depts.forEach(d => {
+                    const opt = document.createElement('option');
+                    opt.value = d; opt.textContent = d;
+                    select.appendChild(opt);
+                });
+                if (depts.includes(value)) select.value = value;
+            }
+
+            // DOC TABLE
+            function getFilteredDocs() {
+                const cat = document.getElementById('filter-category').value;
+                const dept = document.getElementById('filter-dept').value;
+                const status = document.getElementById('filter-status').value;
+                const app = document.getElementById('filter-approval').value;
+                const from = document.getElementById('filter-date-from').value;
+                const to = document.getElementById('filter-date-to').value;
+                const q = document.getElementById('global-search').value.trim().toLowerCase();
+
+                return documents.filter(doc => {
+                    if (cat && doc.category !== cat) return false;
+                    if (dept && doc.department !== dept) return false;
+                    if (status && doc.status !== status) return false;
+                    if (app && (doc.approvalStatus || 'Not Started') !== app) return false;
+                    if (from && new Date(doc.issueDate) < new Date(from)) return false;
+                    if (to && new Date(doc.issueDate) > new Date(to)) return false;
+                    if (q) {
+                        const h = [
+                            doc.title, doc.number, doc.category, doc.department,
+                            doc.summary, (doc.tags || []).join(', ')
+                        ].join(' ').toLowerCase();
+                        if (!h.includes(q)) return false;
+                    }
+                    return true;
+                });
+            }
+            function getStatusPillClass(status) {
+                if (status === 'Active') return 'status-pill status-active';
+                if (status === 'Draft') return 'status-pill status-draft';
+                if (status === 'Obsolete') return 'status-pill status-obsolete';
+                return 'status-pill';
+            }
+            function getApprovalPill(approvalStatus) {
+                const lbl = approvalStatus || 'Not Started';
+                let cls = 'pill-soft';
+                if (lbl === 'Approved') cls += ' status-active';
+                else if (lbl === 'Rejected') cls += ' status-rejected';
+                else if (lbl === 'Pending' || lbl === 'In Review') cls += ' status-pending';
+                return `<span class="${cls}">${lbl}</span>`;
+            }
+            function renderDocsTable() {
+                const filtered = getFilteredDocs();
+                const tbody = document.getElementById('docs-table-body');
+                tbody.innerHTML = '';
+                const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+                if (currentPage > totalPages) currentPage = totalPages;
+                const start = (currentPage - 1) * PAGE_SIZE;
+                const items = filtered.slice(start, start + PAGE_SIZE);
+                if (!items.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" class="muted" style="padding:8px;">Tidak ada dokumen yang cocok dengan filter/pencarian.</td></tr>';
+                } else {
+                    items.forEach(doc => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+          <td>${doc.title}</td>
+          <td>${doc.number}</td>
+          <td>${doc.category}</td>
+          <td>${doc.department}</td>
+          <td><span class="${getStatusPillClass(doc.status)}">${doc.status}</span></td>
+          <td>${getApprovalPill(doc.approvalStatus)}</td>
+          <td>${doc.version || '-'}</td>`;
+                        tr.addEventListener('click', () => openDetail(doc.id));
+                        tbody.appendChild(tr);
+                    });
+                }
+                document.getElementById('docs-table-info').textContent =
+                    `${filtered.length} dokumen${filtered.length ? ` • halaman ${currentPage}/${totalPages}` : ''}`;
+                document.getElementById('page-indicator').textContent = `${currentPage} / ${totalPages}`;
+                document.getElementById('page-prev').disabled = currentPage <= 1;
+                document.getElementById('page-next').disabled = currentPage >= totalPages;
+            }
+
+            // APPROVAL QUEUE
+            function renderApprovalQueue() {
+                const tbody = document.getElementById('queue-table-body');
+                tbody.innerHTML = '';
+                const role = currentUser.role;
+                if (!role || role === 'Guest') {
+                    tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:8px;">Set dulu user & role aktif (bukan Guest) di menu Users & Role.</td></tr>';
+                    return;
+                }
+                const list = documents.filter(doc => {
+                    const steps = doc.approvalFlow || [];
+                    return steps.some(s => s.role === role && (s.status === 'Pending' || s.status === 'In Review'));
+                });
+                if (!list.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="muted" style="padding:8px;">Belum ada dokumen yang menunggu approval Anda.</td></tr>';
+                    return;
+                }
+                list.forEach(doc => {
+                    const step = (doc.approvalFlow || []).find(s => s.role === role);
+                    let stepPill = 'step-pill not-started';
+                    if (step.status === 'Completed' || step.status === 'Approved') stepPill = 'step-pill completed';
+                    else if (step.status === 'Rejected') stepPill = 'step-pill rejected';
+                    else if (step.status === 'Pending' || step.status === 'In Review') stepPill = 'step-pill pending';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+        <td>${doc.title}</td>
+        <td>${doc.category}</td>
+        <td>${step ? step.role : '-'}</td>
+        <td><span class="${stepPill}"><span class="role">${step ? step.status : '-'}</span></span></td>
+        <td>${getApprovalPill(doc.approvalStatus)}</td>
+        <td>${formatDate(doc.updatedAt || doc.createdAt)}</td>`;
+                    tr.addEventListener('click', () => openDetail(doc.id));
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // DETAIL MODAL
+            function openDetail(id) {
+                const doc = documents.find(d => d.id === id);
+                if (!doc) return;
+                currentDetailId = id;
+
+                document.getElementById('detail-title').textContent = doc.title;
+                document.getElementById('detail-subtitle').textContent = `${doc.number} • ${doc.category}`;
+                document.getElementById('detail-category').textContent = doc.category;
+                document.getElementById('detail-number').textContent = doc.number;
+                document.getElementById('detail-dept').textContent = doc.department;
+                const statusPill = document.getElementById('detail-status-pill');
+                statusPill.className = getStatusPillClass(doc.status);
+                statusPill.textContent = doc.status;
+                document.getElementById('detail-version').textContent = doc.version || 'v1.0';
+                document.getElementById('detail-issue-date').textContent = formatDate(doc.issueDate);
+                document.getElementById('detail-effective-date').textContent = formatDate(doc.effectiveDate);
+                document.getElementById('detail-summary').textContent = doc.summary || '-';
+
+                const tagCont = document.getElementById('detail-tags');
+                tagCont.innerHTML = '';
+                (doc.tags || []).forEach(t => {
+                    const span = document.createElement('span');
+                    span.className = 'tag-pill'; span.textContent = t;
+                    tagCont.appendChild(span);
+                });
+                if (!doc.tags || !doc.tags.length) {
+                    const span = document.createElement('span');
+                    span.className = 'muted'; span.textContent = 'Tidak ada tag.';
+                    tagCont.appendChild(span);
+                }
+
+                const linkEl = document.getElementById('detail-file-link');
+                if (doc.fileLink) {
+                    linkEl.innerHTML = `<a href="${doc.fileLink}" target="_blank">${doc.fileLink}</a>`;
+                } else linkEl.textContent = 'Belum diisi.';
+
+                const appStatus = doc.approvalStatus || 'Not Started';
+                document.getElementById('detail-approval-status').innerHTML = getApprovalPill(appStatus);
+
+                // Workflow steps
+                const stepsCont = document.getElementById('detail-workflow-steps');
+                stepsCont.innerHTML = '';
+                (doc.approvalFlow || []).forEach(step => {
+                    let cls = 'step-pill not-started';
+                    if (step.status === 'Approved') cls = 'step-pill completed';
+                    else if (step.status === 'Rejected') cls = 'step-pill rejected';
+                    else if (step.status === 'Pending' || step.status === 'In Review') cls = 'step-pill pending';
+                    const div = document.createElement('div');
+                    div.className = cls;
+                    div.innerHTML = `<span class="role">${step.role}</span> • ${step.status}${step.actor ? ` <span class="muted">(${step.actor})</span>` : ''}`;
+                    stepsCont.appendChild(div);
+                });
+                if (!(doc.approvalFlow || []).length) {
+                    stepsCont.innerHTML = '<span class="muted">Belum ada workflow. Submit for approval untuk mengaktifkan.</span>';
+                }
+
+                // eSign
+                const esignEl = document.getElementById('detail-esign');
+                esignEl.innerHTML = '';
+                if (doc.esign && doc.esign.length) {
+                    doc.esign.forEach(s => {
+                        const div = document.createElement('div');
+                        div.className = 'muted';
+                        div.innerHTML = `✔ Signed by <span class="highlight">${s.name}</span> (${s.role}) • ID: <span class="highlight">${s.signatureId}</span> • ${new Date(s.signedAt).toLocaleString('id-ID')}`;
+                        esignEl.appendChild(div);
+                    });
+                } else {
+                    esignEl.textContent = 'Belum ada eSign.';
+                }
+
+                document.getElementById('detail-meta').textContent =
+                    `Dibuat: ${formatDate(doc.createdAt)} • Terakhir diupdate: ${formatDate(doc.updatedAt || doc.createdAt)}`;
+                document.getElementById('detail-id-label').textContent = `ID: ${doc.id}`;
+
+                // Enable/disable approval buttons based on role
+                const canActOnApproval = (() => {
+                    if (!currentUser.role || currentUser.role === 'Guest') return false;
+                    const steps = doc.approvalFlow || [];
+                    const step = steps.find(s => s.role === currentUser.role);
+                    if (!step) return false;
+                    return step.status === 'Pending' || step.status === 'In Review';
+                })();
+                document.getElementById('detail-approve-btn').disabled = !canActOnApproval;
+                document.getElementById('detail-reject-btn').disabled = !canActOnApproval;
+                document.getElementById('detail-esign-btn').disabled = !canActOnApproval;
+
+                document.getElementById('detail-modal-backdrop').classList.remove('hidden');
+            }
+            function closeDetail() {
+                document.getElementById('detail-modal-backdrop').classList.add('hidden');
+                currentDetailId = null;
+            }
+
+            function toggleDocStatus() {
+                if (!currentDetailId) return;
+                const doc = documents.find(d => d.id === currentDetailId);
+                if (!doc) return;
+                doc.status = doc.status === 'Active' ? 'Obsolete' : 'Active';
+                doc.updatedAt = nowIsoDate();
+                saveDocs();
+                logActivity(`Toggle doc status -> ${doc.status}`, doc);
+                renderDashboard();
+                if (currentView === 'documents') renderDocsTable();
+                openDetail(doc.id);
+            }
+            function detailEdit() {
+                if (!currentDetailId) return;
+                const doc = documents.find(d => d.id === currentDetailId);
+                if (!doc) return;
+                fillForm(doc);
+                setView('form');
+                closeDetail();
+            }
+            function detailOpenLink() {
+                if (!currentDetailId) return;
+                const doc = documents.find(d => d.id === currentDetailId);
+                if (!doc || !doc.fileLink) {
+                    alert('Link / path file belum diisi.');
+                    return;
+                }
+                window.open(doc.fileLink, '_blank');
+            }
+
+            // APPROVAL ACTIONS
+            function performApproval(action) {
+                if (!currentDetailId) return;
+                const doc = documents.find(d => d.id === currentDetailId);
+                if (!doc) return;
+                if (!currentUser.role || currentUser.role === 'Guest') {
+                    alert('Set dulu user & role aktif (bukan Guest) di menu Users & Role.');
+                    return;
+                }
+                const steps = doc.approvalFlow || [];
+                const step = steps.find(s => s.role === currentUser.role);
+                if (!step) {
+                    alert('Role Anda tidak ada di workflow dokumen ini.');
+                    return;
+                }
+                if (step.status !== 'Pending' && step.status !== 'In Review') {
+                    alert('Step Anda sudah diproses atau belum masuk giliran.');
+                    return;
+                }
+                if (action === 'approve') {
+                    step.status = 'Approved';
+                    step.timestamp = new Date().toISOString();
+                    step.actor = currentUser.name || currentUser.role;
+                    // next step
+                    const idx = steps.indexOf(step);
+                    const next = steps[idx + 1];
+                    if (next && (next.status === 'Not Started' || !next.status)) {
+                        next.status = 'Pending';
+                    }
+                    // update approvalStatus
+                    if (steps.every(s => s.status === 'Approved')) {
+                        doc.approvalStatus = 'Approved';
+                    } else {
+                        doc.approvalStatus = 'In Review';
+                    }
+                    doc.updatedAt = nowIsoDate();
+                    saveDocs();
+                    logActivity('Approve step', doc);
+                    renderDashboard();
+                    if (currentView === 'documents') renderDocsTable();
+                    if (currentView === 'approval-queue') renderApprovalQueue();
+                    openDetail(doc.id);
+                } else if (action === 'reject') {
+                    step.status = 'Rejected';
+                    step.timestamp = new Date().toISOString();
+                    step.actor = currentUser.name || currentUser.role;
+                    doc.approvalStatus = 'Rejected';
+                    doc.updatedAt = nowIsoDate();
+                    saveDocs();
+                    logActivity('Reject step', doc);
+                    renderDashboard();
+                    if (currentView === 'documents') renderDocsTable();
+                    if (currentView === 'approval-queue') renderApprovalQueue();
+                    openDetail(doc.id);
+                }
+            }
+
+            // eSIGN
+            function openEsignModal() {
+                if (!currentDetailId) return;
+                const doc = documents.find(d => d.id === currentDetailId);
+                if (!doc) return;
+                if (!currentUser.role || currentUser.role === 'Guest') {
+                    alert('Set dulu user & role aktif di menu Users & Role.');
+                    return;
+                }
+                const step = (doc.approvalFlow || []).find(s => s.role === currentUser.role);
+                if (!step || (step.status !== 'Pending' && step.status !== 'In Review')) {
+                    alert('Step Anda tidak dalam status Pending/In Review.');
+                    return;
+                }
+                esignDocId = doc.id;
+                document.getElementById('esign-doc-title').textContent = `${doc.title} (${doc.number})`;
+                document.getElementById('esign-name').value = currentUser.name || '';
+                document.getElementById('esign-role').value = currentUser.role || '';
+                document.getElementById('esign-pin').value = '';
+                document.getElementById('esign-modal-backdrop').classList.remove('hidden');
+            }
+            function closeEsignModal() {
+                document.getElementById('esign-modal-backdrop').classList.add('hidden');
+                esignDocId = null;
+            }
+            function submitEsign() {
+                if (!esignDocId) return;
+                const pin = document.getElementById('esign-pin').value.trim();
+                if (!pin) {
+                    alert('PIN / OTP (simulasi) wajib diisi.');
+                    return;
+                }
+                const doc = documents.find(d => d.id === esignDocId);
+                if (!doc) return;
+                const sigId = 'SIG-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+                const signedAt = new Date().toISOString();
+                if (!doc.esign) doc.esign = [];
+                doc.esign.push({
+                    role: currentUser.role,
+                    name: currentUser.name,
+                    signatureId: sigId,
+                    signedAt
+                });
+                doc.updatedAt = nowIsoDate();
+                saveDocs();
+                logActivity('eSign document', doc);
+                closeEsignModal();
+                if (currentDetailId === doc.id) openDetail(doc.id);
+            }
+
+            // FORM
+            function resetForm() {
+                document.getElementById('doc-id').value = '';
+                document.getElementById('doc-title').value = '';
+                document.getElementById('doc-number').value = '';
+                document.getElementById('doc-category').value = '';
+                document.getElementById('doc-dept').value = '';
+                document.getElementById('doc-issue-date').value = '';
+                document.getElementById('doc-effective-date').value = '';
+                document.getElementById('doc-status').value = 'Draft';
+                document.getElementById('doc-version').value = 'v1.0';
+                document.getElementById('doc-file-link').value = '';
+                document.getElementById('doc-summary').value = '';
+                document.getElementById('doc-tags').value = '';
+                document.getElementById('doc-approval-status-label').textContent = 'Not Started';
+                document.getElementById('form-mode-indicator').innerHTML = '<i class="fa-solid fa-circle-plus"></i> Mode Tambah';
+            }
+            function fillForm(doc) {
+                document.getElementById('doc-id').value = doc.id;
+                document.getElementById('doc-title').value = doc.title;
+                document.getElementById('doc-number').value = doc.number;
+                document.getElementById('doc-category').value = doc.category;
+                document.getElementById('doc-dept').value = doc.department;
+                document.getElementById('doc-issue-date').value = doc.issueDate || '';
+                document.getElementById('doc-effective-date').value = doc.effectiveDate || '';
+                document.getElementById('doc-status').value = doc.status;
+                document.getElementById('doc-version').value = doc.version || 'v1.0';
+                document.getElementById('doc-file-link').value = doc.fileLink || '';
+                document.getElementById('doc-summary').value = doc.summary || '';
+                document.getElementById('doc-tags').value = (doc.tags || []).join(', ');
+                document.getElementById('doc-approval-status-label').textContent = doc.approvalStatus || 'Not Started';
+                document.getElementById('form-mode-indicator').innerHTML = '<i class="fa-solid fa-pen"></i> Mode Edit';
+            }
+            function handleFormSubmit(e) {
+                e.preventDefault();
+                const id = document.getElementById('doc-id').value || generateId();
+                const title = document.getElementById('doc-title').value.trim();
+                const number = document.getElementById('doc-number').value.trim();
+                const category = document.getElementById('doc-category').value;
+                const department = document.getElementById('doc-dept').value.trim();
+                const issueDate = document.getElementById('doc-issue-date').value;
+                const effectiveDate = document.getElementById('doc-effective-date').value;
+                const status = document.getElementById('doc-status').value;
+                const version = (document.getElementById('doc-version').value.trim()) || 'v1.0';
+                const fileLink = document.getElementById('doc-file-link').value.trim();
+                const summary = document.getElementById('doc-summary').value.trim();
+                const tagsInput = document.getElementById('doc-tags').value.trim();
+                const tags = tagsInput ? tagsInput.split(',').map(t => t.trim()).filter(Boolean) : [];
+
+                let doc = documents.find(d => d.id === id);
+                const isNew = !doc;
+                const now = nowIsoDate();
+
+                if (isNew) {
+                    doc = {
+                        id,
+                        createdAt: now,
+                        approvalStatus: 'Not Started',
+                        approvalFlow: [],
+                        esign: []
+                    };
+                    documents.push(doc);
+                }
+                Object.assign(doc, {
+                    title, number, category, department,
+                    issueDate, effectiveDate, status, version,
+                    fileLink, summary, tags,
+                    updatedAt: now,
+                    approvalStatus: doc.approvalStatus || 'Not Started',
+                    approvalFlow: doc.approvalFlow || [],
+                    esign: doc.esign || []
+                });
+                saveDocs();
+                logActivity(isNew ? 'Create document' : 'Update document', doc);
+                renderDashboard();
+                renderDeptFilterOptions();
+                if (currentView === 'documents') renderDocsTable();
+                alert(isNew ? 'Dokumen baru berhasil disimpan.' : 'Perubahan dokumen berhasil disimpan.');
+                if (isNew) resetForm();
+            }
+
+            function submitForApproval() {
+                const id = document.getElementById('doc-id').value;
+                if (!id) {
+                    alert('Simpan dulu dokumen sebelum submit for approval.');
+                    return;
+                }
+                const doc = documents.find(d => d.id === id);
+                if (!doc) { alert('Dokumen tidak ditemukan.'); return; }
+                if (doc.status !== 'Active') {
+                    if (!confirm('Status dokumen bukan "Active". Submit tetap dilanjutkan?')) return;
+                }
+                const wf = workflows[doc.category] || [];
+                if (!wf.length) {
+                    alert('Workflow untuk kategori ini belum diatur. Buka menu Workflow Setup.');
+                    return;
+                }
+                doc.approvalFlow = wf.map((role, idx) => ({
+                    role,
+                    status: idx === 0 ? 'Pending' : 'Not Started',
+                    timestamp: null,
+                    actor: null
+                }));
+                doc.approvalStatus = 'Pending';
+                doc.updatedAt = nowIsoDate();
+                saveDocs();
+                logActivity('Submit for approval', doc);
+                document.getElementById('doc-approval-status-label').textContent = doc.approvalStatus;
+                if (currentView === 'dashboard') renderDashboard();
+                if (currentView === 'documents') renderDocsTable();
+                alert('Dokumen telah dikirim ke workflow approval.');
+            }
+
+            // WORKFLOW UI
+            function loadWorkflowToForm() {
+                const cat = document.getElementById('workflow-category').value;
+                const roles = workflows[cat] || [];
+                document.getElementById('workflow-roles').value = roles.join(', ');
+            }
+            function saveWorkflowFromForm() {
+                const cat = document.getElementById('workflow-category').value;
+                const rolesInput = document.getElementById('workflow-roles').value.trim();
+                if (!rolesInput) {
+                    workflows[cat] = [];
+                } else {
+                    workflows[cat] = rolesInput.split(',').map(r => r.trim()).filter(Boolean);
+                }
+                saveWorkflows();
+                renderWorkflowPreview();
+                alert('Workflow berhasil disimpan.');
+            }
+            function resetWorkflowDefaults() {
+                if (!confirm('Reset seluruh workflow ke default?')) return;
+                seedDefaultWorkflows();
+                saveWorkflows();
+                loadWorkflowToForm();
+                renderWorkflowPreview();
+            }
+            function renderWorkflowPreview() {
+                const cont = document.getElementById('workflow-preview');
+                cont.innerHTML = '';
+                const keys = ['SOP', 'Prosedur', 'Kebijakan', 'Internal Memo', 'Peraturan Perusahaan'];
+                keys.forEach(cat => {
+                    const roles = workflows[cat] || [];
+                    const div = document.createElement('div');
+                    div.className = 'detail-item';
+                    div.innerHTML = `<div class="detail-label">${cat}</div>`;
+                    if (!roles.length) {
+                        div.innerHTML += `<div class="muted">Belum diatur.</div>`;
+                    } else {
+                        div.innerHTML += `<div class="detail-value">${roles.join(' → ')}</div>`;
+                    }
+                    cont.appendChild(div);
+                });
+            }
+
+            // ACTIVITY LOG UI
+            function renderActivityShort() {
+                const cont = document.getElementById('activity-short');
+                cont.innerHTML = '';
+                const items = activityLog.slice(0, 10);
+                if (!items.length) {
+                    cont.innerHTML = '<div class="muted">Belum ada aktivitas.</div>';
+                    return;
+                }
+                items.forEach(e => {
+                    const div = document.createElement('div');
+                    div.className = 'activity-item';
+                    div.innerHTML = `
+        <div>${e.action}${e.docTitle ? ` • <span class="highlight">${e.docTitle}</span>` : ''}</div>
+        <div class="activity-meta">${new Date(e.ts).toLocaleString('id-ID')} • ${e.user} (${e.role})</div>`;
+                    cont.appendChild(div);
+                });
+            }
+            function renderActivityFull() {
+                const cont = document.getElementById('activity-full');
+                cont.innerHTML = '';
+                if (!activityLog.length) {
+                    cont.innerHTML = '<div class="muted">Belum ada aktivitas yang terekam.</div>';
+                    return;
+                }
+                activityLog.slice(0, 200).forEach(e => {
+                    const div = document.createElement('div');
+                    div.className = 'activity-item';
+                    div.innerHTML = `
+        <div>${e.action}${e.docTitle ? ` • <span class="highlight">${e.docTitle}</span>` : ''}</div>
+        <div class="activity-meta">${new Date(e.ts).toLocaleString('id-ID')} • ${e.user} (${e.role}) • ID: ${e.docId || '-'}</div>`;
+                    cont.appendChild(div);
+                });
+            }
+            function exportActivityLog() {
+                const data = { activityLog, exportedAt: new Date().toISOString() };
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'document-center-activity-log.json';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            function clearActivityLog() {
+                if (!confirm('Bersihkan seluruh activity log?')) return;
+                activityLog = [];
+                localStorage.removeItem(STORAGE_KEY_LOG);
+                renderActivityShort();
+                renderActivityFull();
+            }
+
+            // EXPORT / IMPORT
+            function exportData() {
+                const data = { documents, settings, workflows, currentUser, activityLog, exportedAt: new Date().toISOString() };
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'document-center-v2-export.json';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            function importData(file, replace = true) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = e => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        if (!data.documents || !Array.isArray(data.documents)) {
+                            alert('Format file tidak valid.');
+                            return;
+                        }
+                        if (replace) {
+                            documents = data.documents;
+                            settings = Object.assign(settings, data.settings || {});
+                            workflows = data.workflows || workflows;
+                            currentUser = data.currentUser || currentUser;
+                            activityLog = data.activityLog || activityLog;
+                        } else {
+                            const map = {};
+                            documents.forEach(d => map[d.id] = d);
+                            data.documents.forEach(d => map[d.id] = d);
+                            documents = Object.values(map);
+                        }
+                        saveDocs(); saveSettings(); saveWorkflows(); saveUser();
+                        localStorage.setItem(STORAGE_KEY_LOG, JSON.stringify(activityLog));
+                        applyTheme();
+                        populateSettingsForm();
+                        updateUserUI();
+                        renderDashboard();
+                        if (currentView === 'documents') renderDocsTable();
+                        if (currentView === 'approval-queue') renderApprovalQueue();
+                        alert('Data berhasil diimport.');
+                    } catch (err) {
+                        console.error(err);
+                        alert('Gagal membaca file JSON.');
+                    }
+                };
+                reader.readAsText(file);
+            }
+            function resetAllData() {
+                if (!confirm('Yakin ingin reset semua data ke default?')) return;
+                localStorage.removeItem(STORAGE_KEY_DOCS);
+                localStorage.removeItem(STORAGE_KEY_SETTINGS);
+                localStorage.removeItem(STORAGE_KEY_WORKFLOWS);
+                localStorage.removeItem(STORAGE_KEY_USER);
+                localStorage.removeItem(STORAGE_KEY_LOG);
+                loadAll();
+                applyTheme();
+                populateSettingsForm();
+                updateUserUI();
+                renderDashboard();
+                if (currentView === 'documents') renderDocsTable();
+                if (currentView === 'approval-queue') renderApprovalQueue();
+                alert('Data telah direset dan diisi contoh (dummy).');
+            }
+
+            // INIT & EVENTS
+            function initTopbarDate() {
+                document.getElementById('topbar-date').textContent =
+                    new Date().toLocaleString('id-ID', {
+                        weekday: 'long', day: '2-digit', month: 'short', year: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    });
+            }
+
+            function bindEvents() {
+                document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
+                    btn.addEventListener('click', () => setView(btn.getAttribute('data-view')));
+                });
+                document.getElementById('btn-go-documents').addEventListener('click', () => setView('documents'));
+                document.getElementById('btn-go-form').addEventListener('click', () => setView('form'));
+
+                document.getElementById('global-search').addEventListener('input', () => {
+                    if (currentView === 'documents') { currentPage = 1; renderDocsTable(); }
+                    if (currentView === 'dashboard') renderDashboard();
+                    if (currentView === 'approval-queue') renderApprovalQueue();
+                });
+
+                // Filters
+                ['filter-category', 'filter-dept', 'filter-status', 'filter-approval', 'filter-date-from', 'filter-date-to']
+                    .forEach(id => {
+                        const el = document.getElementById(id);
+                        el.addEventListener('change', () => { currentPage = 1; renderDocsTable(); });
+                    });
+                document.getElementById('btn-reset-filters').addEventListener('click', () => {
+                    document.getElementById('filter-category').value = '';
+                    document.getElementById('filter-dept').value = '';
+                    document.getElementById('filter-status').value = '';
+                    document.getElementById('filter-approval').value = '';
+                    document.getElementById('filter-date-from').value = '';
+                    document.getElementById('filter-date-to').value = '';
+                    currentPage = 1; renderDocsTable();
+                });
+
+                document.getElementById('page-prev').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderDocsTable(); } });
+                document.getElementById('page-next').addEventListener('click', () => { currentPage++; renderDocsTable(); });
+
+                // Form
+                document.getElementById('doc-form').addEventListener('submit', handleFormSubmit);
+                document.getElementById('form-reset-btn').addEventListener('click', resetForm);
+                document.getElementById('form-submit-approval').addEventListener('click', submitForApproval);
+
+                // Theme
+                document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+                document.getElementById('settings-theme-toggle').addEventListener('click', toggleTheme);
+
+                // Export / Import (topbar)
+                document.getElementById('export-btn').addEventListener('click', exportData);
+                document.getElementById('import-input').addEventListener('change', e => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (!confirm('Import data ini akan mengganti data lokal (Replace). Lanjutkan?')) { e.target.value = ''; return; }
+                        importData(file, true);
+                        e.target.value = '';
+                    }
+                });
+
+                // Settings form
+                document.getElementById('settings-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    settings.companyName = document.getElementById('setting-company-name').value.trim() || 'Perusahaan';
+                    settings.logoUrl = document.getElementById('setting-logo-url').value.trim();
+                    saveSettings();
+                    populateSettingsForm();
+                    alert('Pengaturan berhasil disimpan.');
+                });
+                document.getElementById('settings-reset-ui').addEventListener('click', () => {
+                    settings.theme = 'light'; saveSettings(); applyTheme();
+                    alert('Tema telah direset ke Light.');
+                });
+                document.getElementById('settings-export-btn').addEventListener('click', exportData);
+                document.getElementById('settings-import-input').addEventListener('change', e => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (!confirm('Import (Replace) akan mengganti seluruh data lokal. Lanjutkan?')) { e.target.value = ''; return; }
+                        importData(file, true);
+                        e.target.value = '';
+                    }
+                });
+                document.getElementById('settings-reset-data').addEventListener('click', resetAllData);
+
+                // Detail modal
+                document.getElementById('detail-close-btn').addEventListener('click', closeDetail);
+                document.getElementById('detail-modal-backdrop').addEventListener('click', e => {
+                    if (e.target.id === 'detail-modal-backdrop') closeDetail();
+                });
+                document.getElementById('detail-toggle-status-btn').addEventListener('click', toggleDocStatus);
+                document.getElementById('detail-edit-btn').addEventListener('click', detailEdit);
+                document.getElementById('detail-open-link-btn').addEventListener('click', detailOpenLink);
+                document.getElementById('detail-approve-btn').addEventListener('click', () => performApproval('approve'));
+                document.getElementById('detail-reject-btn').addEventListener('click', () => performApproval('reject'));
+                document.getElementById('detail-esign-btn').addEventListener('click', openEsignModal);
+
+                // eSign modal
+                document.getElementById('esign-close-btn').addEventListener('click', closeEsignModal);
+                document.getElementById('esign-cancel-btn').addEventListener('click', closeEsignModal);
+                document.getElementById('esign-submit-btn').addEventListener('click', submitEsign);
+                document.getElementById('esign-modal-backdrop').addEventListener('click', e => {
+                    if (e.target.id === 'esign-modal-backdrop') closeEsignModal();
+                });
+
+                // Workflow
+                document.getElementById('workflow-category').addEventListener('change', loadWorkflowToForm);
+                document.getElementById('btn-workflow-save').addEventListener('click', saveWorkflowFromForm);
+                document.getElementById('btn-workflow-reset').addEventListener('click', resetWorkflowDefaults);
+
+                // Users & Role
+                document.getElementById('user-settings-form').addEventListener('submit', e => {
+                    e.preventDefault();
+                    currentUser.name = document.getElementById('user-name').value.trim() || 'Guest';
+                    currentUser.role = document.getElementById('user-role').value || 'Guest';
+                    saveUser();
+                    updateUserUI();
+                    renderApprovalQueue();
+                    alert('User & role aktif telah diupdate.');
+                });
+                document.getElementById('user-reset-btn').addEventListener('click', () => {
+                    currentUser = { name: 'Guest', role: 'Guest' };
+                    saveUser();
+                    updateUserUI();
+                    renderApprovalQueue();
+                });
+
+                // Activity log
+                document.getElementById('activity-export-btn').addEventListener('click', exportActivityLog);
+                document.getElementById('activity-clear-btn').addEventListener('click', clearActivityLog);
+            }
+
+            function init() {
+                loadAll();
+                applyTheme();
+                populateSettingsForm();
+                updateUserUI();
+                initTopbarDate();
+                bindEvents();
+                setView('dashboard');
+                resetForm();
+            }
+
+            document.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+
+</html>
